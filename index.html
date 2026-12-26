@@ -22,7 +22,10 @@ main{min-height:calc(100vh - clamp(18px,3.8vmin,44px));min-height:calc(100svh - 
 section{padding:3rem 0;width:min(90%,54rem);animation:in 1s both}
 .post{width:clamp(178px,min(53vw,34svh),310px);display:block;margin:auto;overflow:visible}
 .letter{transform-origin:150px 82px;animation:float 5.4s ease-in-out infinite}
-.sparks{fill:var(--gold);filter:drop-shadow(0 0 6px #ffc55f73);animation:shine 3.8s ease-in-out infinite}
+.sparks{fill:var(--gold);filter:drop-shadow(0 0 6px #ffc55f90)}
+.sparks use{transform-origin:0 0;animation:shine 4.8s ease-in-out var(--delay) infinite}
+.sparks circle{animation:blink 2.8s ease-in-out infinite alternate}
+.sparks circle:last-child{animation-delay:-2.3s}
 h1{font:600 clamp(1.43rem,5.75vw,3.56rem)/1.22 Title,Georgia,serif;letter-spacing:-.043em;margin:clamp(16px,3.4svh,42px) 0 clamp(22px,4.3svh,54px);text-wrap:balance}
 #timer{display:flex;align-items:flex-start;justify-content:center;gap:clamp(4px,1.55vw,20px);font:600 clamp(2.2rem,10vw,5.65rem)/1 Title,serif;font-variant-numeric:tabular-nums}
 .unit{width:1.55em}
@@ -32,14 +35,27 @@ i{width:.083em;height:.083em;border-radius:100%;margin-top:.34em;background:var(
 time{font:400 clamp(1.13rem,4.8vw,2rem)/1.2 Hand,cursive;color:#ffcfc6;display:flex;align-items:center;justify-content:center;gap:.56em;margin:clamp(30px,6svh,74px) auto 0}
 time:before,time:after{content:'';width:clamp(12px,6vw,82px);height:1px;background:linear-gradient(90deg,transparent,#ecac9c90)}
 time:after{transform:rotate(180deg)}
-.dust{position:absolute;top:-7%;color:var(--gold);width:clamp(8px,1.4vw,25px);height:auto;fill:currentColor;filter:drop-shadow(0 0 5px #ffbd5166);animation:fall var(--pace) linear infinite;animation-delay:var(--offset)}
-.dust:nth-of-type(even){width:clamp(6px,.78vw,14px);color:#ffc1cf}
+.dust{position:absolute;top:-6%;left:var(--x);height:112%;width:clamp(13px,1.4vw,25px);color:var(--gold);animation:fall var(--pace) linear var(--offset) infinite}
+.dust svg{display:block;width:100%;overflow:visible;fill:currentColor;filter:drop-shadow(0 0 5px #ffbd5188);animation:sway var(--wave) ease-in-out var(--offset) infinite alternate}
+.dust svg>*{transform-box:fill-box;transform-origin:center;animation:blink var(--pulse) ease-in-out var(--offset) infinite}
+.dust:nth-of-type(even){width:clamp(10px,1vw,17px);color:#ffc1cf}
 .dust:nth-of-type(3n){width:clamp(4px,.5vw,9px);color:#f8e6d3}
-@keyframes fall{0%,100%{opacity:0}15%,86%{opacity:.68}50%{translate:1.4vw 0}to{top:105%;transform:rotate(88deg)}}
+@keyframes fall{0%,100%{opacity:0}12%,88%{opacity:.88}to{transform:translateY(100%)}}
+@keyframes sway{from{transform:translateX(-1.1vw) rotate(-17deg)}to{transform:translateX(1.1vw) rotate(17deg)}}
+@keyframes blink{0%,100%{opacity:.45;transform:scale(.62)}46%{opacity:1;transform:scale(1.14)}72%{opacity:.72;transform:scale(.88)}}
 @keyframes float{0%,100%{transform:rotate(-7deg)}50%{transform:translateY(-8px) rotate(-3deg)}}
-@keyframes shine{50%{opacity:.57}}
+@keyframes shine{
+ 0%,100%{transform:scale(.9);opacity:.84}
+ 15%{transform:translateY(2px) rotate(-12deg) scale(.57);opacity:.48}
+ 32%{transform:translateY(-3px) rotate(6deg) scale(1.23);fill:#fff4c9;opacity:1}
+ 53%{transform:scale(.94);opacity:.87}
+}
 @keyframes in{from{opacity:0;transform:translateY(7px)}}
-@media(max-width:720px){.dust:nth-of-type(n+9){display:none}}
+@media(min-width:961px){
+ .dust{left:calc(3% + var(--lane) * (47% - 390px))}
+ .dust:nth-child(even){left:auto;right:calc(3% + var(--lane) * (47% - 390px))}
+}
+@media(max-width:960px){.dust:nth-of-type(n+13){display:none}.dust{left:var(--side)}}
 @media(max-height:540px){section{padding:1.8rem 0}.post{width:147px}time{margin-top:22px;font-size:1.28rem}h1{font-size:1.7rem;margin:10px 0 14px}#timer{font-size:2.55rem}small{font-size:.8rem}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.dust{top:var(--rest)}}
 </style>
@@ -62,7 +78,13 @@ time:after{transform:rotate(180deg)}
 <path d="M150 113C139 104 123 94 130 82Q139 71 150 84Q163 70 171 83C177 95 161 105 150 113" fill="#e24f63" stroke="#b53a54" stroke-width="2"/>
 <path d="M135 87Q136 81 142 83" fill="none" stroke="#ffa9a3" stroke-width="3" stroke-linecap="round"/>
 </g>
-<g class="sparks"><use href="#glow" transform="translate(49 26) scale(1.25)"/><use href="#glow" transform="translate(256 118) scale(1.1)"/><use href="#glow" transform="translate(265 30) scale(1.6)"/><use href="#glow" transform="translate(286 50) scale(.64)"/><circle cx="228" cy="8" r="2.7"/><circle cx="46" cy="136" r="2.8"/></g>
+<g class="sparks">
+ <g transform="translate(49 26) scale(1.25)" style="--delay:-.35s"><use href="#glow"/></g>
+ <g transform="translate(256 118) scale(1.1)" style="--delay:-1.6s"><use href="#glow"/></g>
+ <g transform="translate(265 30) scale(1.6)" style="--delay:-3.8s"><use href="#glow"/></g>
+ <g transform="translate(286 50) scale(.64)" style="--delay:-3.22s"><use href="#glow"/></g>
+ <circle cx="228" cy="8" r="2.7"/><circle cx="46" cy="136" r="2.8"/>
+</g>
 </svg>
 <h1>До сюрприза осталось</h1>
 <div id="timer" role="timer" aria-live="off">
@@ -80,12 +102,13 @@ time:after{transform:rotate(180deg)}
 const sky=document.querySelector('.paper')
 const positions=[6,93,12,89,7,92,4,95,16,85,22,77,18,81,27,73,11,88,31,69]
 positions.forEach((x,j)=>{
- const s=document.createElementNS('http://www.w3.org/2000/svg','svg')
- s.setAttribute('class','dust')
- s.setAttribute('viewBox','-12 -12 24 24')
- s.innerHTML=j%3===2?'<circle r="10"/>':'<use href="#glow"/>'
- const duration=22+j%7*2, t=(.08+j*.377)%1
- s.style.cssText='left:'+x+'%;--rest:'+100*t+'%;--pace:'+duration+'s;--offset:-'+duration*t+'s'
+ const s=document.createElement('div')
+ s.className='dust'
+ const shape=j%3===2?'<circle r="10"/>':'<use href="#glow"/>'
+ s.innerHTML='<svg viewBox="-12 -12 24 24">'+shape+'</svg>'
+ const duration=20+j%7*2, t=(.08+j*.377)%1
+ const side=j%2?93-j%3:3+j%3
+ s.style.cssText='--x:'+x+'%;--lane:'+Math.min(x,100-x)/32+';--side:'+side+'%;--rest:'+100*t+'%;--pace:'+duration+'s;--offset:-'+duration*t+'s;--wave:'+(3+j%5*.47)+'s;--pulse:'+(2.6+j%6*.34)+'s'
  sky.append(s)
 })
 const target=Date.parse(document.querySelector('time').dateTime)
