@@ -57,7 +57,13 @@ time:after{transform:rotate(180deg)}
 }
 @media(max-width:960px){.dust:nth-of-type(n+13){display:none}.dust{left:var(--side)}}
 @media(max-height:540px){section{padding:1.8rem 0}.post{width:147px}time{margin-top:22px;font-size:1.28rem}h1{font-size:1.7rem;margin:10px 0 14px}#timer{font-size:2.55rem}small{font-size:.8rem}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}.dust{top:var(--rest)}}
+@media(prefers-reduced-motion:reduce){
+ section,.letter,.dust svg{animation:none}
+ .letter{transform:rotate(-5deg)}
+ .dust{animation-duration:calc(var(--pace) * 1.4);animation-delay:calc(var(--offset) * 1.4)}
+ .dust svg>*,.sparks use,.sparks circle{animation-name:soft-glow}
+ @keyframes soft-glow{0%,100%{opacity:.52}42%{opacity:1}72%{opacity:.76}}
+}
 </style>
 </head>
 <body>
@@ -108,7 +114,7 @@ positions.forEach((x,j)=>{
  s.innerHTML='<svg viewBox="-12 -12 24 24">'+shape+'</svg>'
  const duration=20+j%7*2, t=(.08+j*.377)%1
  const side=j%2?93-j%3:3+j%3
- s.style.cssText='--x:'+x+'%;--lane:'+Math.min(x,100-x)/32+';--side:'+side+'%;--rest:'+100*t+'%;--pace:'+duration+'s;--offset:-'+duration*t+'s;--wave:'+(3+j%5*.47)+'s;--pulse:'+(2.6+j%6*.34)+'s'
+ s.style.cssText='--x:'+x+'%;--lane:'+Math.min(x,100-x)/32+';--side:'+side+'%;--pace:'+duration+'s;--offset:-'+duration*t+'s;--wave:'+(3+j%5*.47)+'s;--pulse:'+(2.6+j%6*.34)+'s'
  sky.append(s)
 })
 const target=Date.parse(document.querySelector('time').dateTime)
